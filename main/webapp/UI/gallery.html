@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gallery | CareConnect</title>
+
+<style>
+*{ box-sizing:border-box; }
+
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f5f5f5;
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:rgba(0,0,0,0.75);
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    z-index:1000;
+}
+.navbar h2{ margin:0; cursor:pointer; }
+.navbar ul{
+    list-style:none;
+    display:flex;
+    gap:20px;
+    margin:0;
+    padding:0;
+}
+.navbar ul li{
+    position:relative;
+    cursor:pointer;
+}
+.navbar ul li:hover{ text-decoration:underline; }
+
+/* Dropdown */
+.dropdown{
+    display:none;
+    position:absolute;
+    top:28px;
+    left:0;
+    background:white;
+    color:black;
+    min-width:200px;
+    border-radius:8px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.25);
+    z-index:9999;
+}
+.navbar ul li:hover .dropdown,
+.dropdown:hover{
+    display:block;
+}
+.dropdown a{
+    display:block;
+    padding:12px 16px;
+    text-decoration:none;
+    color:black;
+}
+.dropdown a:hover{ background:#f2f2f2; }
+
+
+/* RESET ALL NAVBAR LINK COLORS */
+.navbar a,
+.navbar a:visited,
+.navbar a:active,
+.navbar a:link {
+    color: white;
+    text-decoration: none;
+}
+
+/* HOVER EFFECT (OPTIONAL, CLEAN) */
+.navbar a:hover {
+    text-decoration: underline;
+}
+
+/* KEEP DROPDOWN LINKS BLACK */
+.dropdown a,
+.dropdown a:visited {
+    color: black;
+}
+/* Navbar main links - always white */
+.navbar a,
+.navbar a:link,
+.navbar a:visited,
+.navbar a:active {
+    color: white;
+    text-decoration: none;
+}
+
+/* Dropdown container */
+.dropdown {
+    background: white;
+}
+
+/* Dropdown text MUST be dark */
+.dropdown a,
+.dropdown a:link,
+.dropdown a:visited {
+    color: #222;          /* dark text */
+    text-decoration: none;
+    display: flex;        /* icon + text alignment */
+    align-items: center;
+    gap: 10px;
+}
+
+/* Dropdown hover */
+.dropdown a:hover {
+    background: #f2f2f2;
+}
+
+
+/* ================= HERO ================= */
+.hero{
+    height:260px;
+    background:url("https://images.unsplash.com/photo-1509099836639-18ba1795216d") center/cover no-repeat;
+    display:flex;
+    align-items:center;
+    padding-left:60px;
+    margin-top:60px;
+}
+.hero h1{
+    background:rgba(0,0,0,0.6);
+    color:white;
+    padding:18px 28px;
+    border-radius:8px;
+}
+
+/* ================= CONTAINER ================= */
+.container{
+    padding:40px 60px;
+}
+
+/* ================= TABS ================= */
+.tabs{
+    display:flex;
+    gap:15px;
+    margin-bottom:30px;
+}
+.tabs button{
+    padding:10px 22px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    background:#ddd;
+    font-size:15px;
+}
+.tabs button.active{
+    background:#222;
+    color:white;
+}
+
+/* ================= GALLERY GRID ================= */
+.gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(220px, 1fr));
+    gap:20px;
+}
+.gallery-item{
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+.gallery-item img{
+    width:100%;
+    height:160px;
+    object-fit:cover;
+}
+.gallery-item:hover{
+    transform:scale(1.05);
+    box-shadow:0 8px 20px rgba(0,0,0,0.25);
+}
+
+/* ================= UPLOAD SECTION ================= */
+.upload-section{
+    margin-top:50px;
+    background:white;
+    padding:30px;
+    border-radius:12px;
+}
+.upload-box{
+    display:flex;
+    gap:20px;
+    margin-top:20px;
+}
+.upload-box div{
+    flex:1;
+    border:2px dashed #aaa;
+    padding:30px;
+    text-align:center;
+    border-radius:10px;
+    cursor:pointer;
+}
+.upload-box div:hover{
+    background:#f0f0f0;
+}
+
+/* ================= FOOTER ================= */
+.footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:60px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2 onclick="goHome()">CareConnect</h2>
+    <ul>
+    <li><a href="main.html">Home</a></li>
+    <li><a href="main.html#about">About</a></li>
+
+    <li class="nav-item">Services
+        <div class="dropdown">
+            <a href="all-resident-homes.html">Old Age Homes</a>
+            <a href="all-resident-homes.html">Orphanages</a>
+        </div>
+    </li>
+
+    <li class="nav-item">Gallery
+        <div class="dropdown">
+            <a href="gallery.html">Photos</a>
+            <a href="gallery.html#videos">Videos</a>
+        </div>
+    </li>
+
+    <li><a href="all-resident-homes.html">Resident Homes</a></li>
+
+    <li class="nav-item">Contact
+        <div class="dropdown">
+            <a href="tel:+919876543210">📞 Phone</a>
+
+            <a href="https://wa.me/919876543210" target="_blank">
+                💬 WhatsApp
+            </a>
+
+            <a href="mailto:careconnect@gmail.com">
+                📧 Gmail
+            </a>
+
+            <a href="https://www.youtube.com/" target="_blank">
+                ▶ YouTube
+            </a>
+
+            <a href="https://www.instagram.com/" target="_blank">
+                📸 Instagram
+            </a>
+
+            <a href="https://www.facebook.com/" target="_blank">
+                📘 Facebook
+            </a>
+
+            <a href="https://www.linkedin.com/" target="_blank">
+                💼 LinkedIn
+            </a>
+        </div>
+    </li>
+
+    <li><a href="donations.html">Donations</a></li>
+    <li><a href="suggestions.html">Suggestions</a></li>
+</ul>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>Gallery</h1>
+</div>
+
+<div class="container">
+
+<!-- TABS -->
+<div class="tabs">
+    <button class="active" onclick="filterGallery('all', this)">All (8)</button>
+    <button onclick="filterGallery('photo', this)">Photos (5)</button>
+    <button onclick="filterGallery('video', this)">Videos (3)</button>
+</div>
+
+<!-- GALLERY GRID -->
+<div class="gallery-grid">
+
+    <!-- Photos -->
+    <div class="gallery-item photo"><img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e"></div>
+    <div class="gallery-item photo"><img src="https://images.unsplash.com/photo-1581579185169-2e01f3c78f04"></div>
+    <div class="gallery-item photo"><img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d"></div>
+    <div class="gallery-item photo"><img src="https://images.unsplash.com/photo-1596495578065-6e0763fa1178"></div>
+    <div class="gallery-item photo"><img src="https://images.unsplash.com/photo-1544025162-d76694265947"></div>
+
+    <!-- Videos (thumbnail style) -->
+    <div class="gallery-item video"><img src="https://img.youtube.com/vi/dQw4w9WgXcQ/0.jpg"></div>
+    <div class="gallery-item video"><img src="https://img.youtube.com/vi/dQw4w9WgXcQ/0.jpg"></div>
+    <div class="gallery-item video"><img src="https://img.youtube.com/vi/dQw4w9WgXcQ/0.jpg"></div>
+
+</div>
+
+<!-- UPLOAD -->
+<div class="upload-section">
+    <h2>Upload to Gallery</h2>
+    <p>(Admin only – UI for now)</p>
+
+    <div class="upload-box">
+        <div>📷 Upload Photos</div>
+        <div>🎥 Upload Videos</div>
+    </div>
+</div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    © 2026 All Rights Reserved | CareConnect  
+    <br>Owner: Jagadeesh D
+</div>
+
+<script>
+function filterGallery(type, btn){
+    let items = document.querySelectorAll(".gallery-item");
+    let buttons = document.querySelectorAll(".tabs button");
+
+    buttons.forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+
+    items.forEach(item=>{
+        if(type === "all" || item.classList.contains(type)){
+            item.style.display="block";
+        } else {
+            item.style.display="none";
+        }
+    });
+}
+
+function goHome(){
+    window.location.href="main.html"; // later change to index.jsp
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Home Details</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background:#f5f5f5;
+}
+
+/* Banner */
+.banner{
+    height:320px;
+    background:url("https://images.unsplash.com/photo-1600880292089-90a7e086ee0c") center/cover no-repeat;
+    position:relative;
+}
+.banner h1{
+    position:absolute;
+    bottom:20px;
+    left:30px;
+    color:#fff;
+    background:rgba(0,0,0,0.6);
+    padding:12px 20px;
+    border-radius:6px;
+}
+
+/* Container */
+.container{
+    padding:30px;
+}
+
+/* About */
+.about{
+    background:#fff;
+    padding:25px;
+    border-radius:10px;
+    margin-bottom:40px;
+}
+.about p{
+    line-height:1.6;
+    color:#444;
+}
+
+/* Section title */
+.section-title{
+    margin-bottom:20px;
+}
+
+/* Residents */
+.resident-list {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.resident-row {
+    display: flex;
+    gap: 20px;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    align-items: center;
+}
+
+.resident-row img {
+    width: 120px;
+    height: 120px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.resident-info h3 {
+    margin: 0;
+}
+
+.resident-info p {
+    margin-top: 8px;
+    color: #444;
+    line-height: 1.6;
+}
+
+
+/* Gallery Tabs */
+.gallery-tabs{
+    display:flex;
+    gap:15px;
+    margin-bottom:20px;
+}
+.gallery-tabs button{
+    padding:8px 18px;
+    border:none;
+    border-radius:20px;
+    background:#ddd;
+    cursor:pointer;
+}
+.gallery-tabs button.active{
+    background:#222;
+    color:#fff;
+}
+
+/* Gallery */
+.gallery{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+.gallery-item{
+    width:220px;
+    height:150px;
+    border-radius:10px;
+    object-fit:cover;
+    cursor:pointer;
+    transition:transform .3s, box-shadow .3s;
+}
+.gallery-item:hover{
+    transform:scale(1.08);
+    box-shadow:0 6px 15px rgba(0,0,0,0.3);
+}
+
+/* Donate Button */
+.donate-btn{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    background:#e53935;
+    color:#fff;
+    padding:16px 24px;
+    border-radius:50px;
+    text-decoration:none;
+    font-size:18px;
+    box-shadow:0 4px 12px rgba(0,0,0,.3);
+}
+.donate-btn:hover{
+    background:#c62828;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Banner -->
+<div class="banner">
+    <h1>Abhaya Kshethram</h1>
+</div>
+
+<div class="container">
+
+<!-- About -->
+        <div class="about">
+            <h2>About</h2>
+            <p>
+            	<b>Abhaya Kshethram</b> provides a safe, caring and respectful
+                environment for senior citizens. We focus on health, dignity,
+                and emotional well‑being of our residents. Contact Our home through the following details
+             </p>
+           		<h3>Contact</h3>
+				<p>07383455632</P>
+				<h3>Address</h3>
+				<p>Door No 1 B, Near Renigunta Railway Gate, Bismillah Nagar, Renigunta Road, Renigunta Road, Tirupati-517501, Andhra Pradesh</p>
+       			
+       			<p> <h4>Quick Information</h4>
+					Year of Establishment 2007
+					<h4>Supporting Causes</h4>
+						<p>Physically Challenged</p>
+       			<p> Abhaya Kshethram is a charitable trust and shelter providing care for orphans (physically/mentally challenged), destitute women, and the elderly, founded by Dr. Thasleem in 2007 to offer holistic support, shelter, nutritious meals, and medical care, running entirely on donations as a registered non-profit.</p> <br>
+					<h4>What it is:</h4><br>
+						<p>A charitable organization (NGO) offering a home and support system.</p><br>
+					<h4>Focuses on vulnerable populations:</h4><br>
+						<p> orphaned children (physically/mentally challenged), destitute women, and aged individuals.</p><br> 
+					<h4>Key people and history:</h4><br>
+						<p>Founded by Dr. Thasleem on Mother Teresa's birthday in 2007.</p><br>
+						<p>Grew from 2 residents in 2007 to over 200 by 2021.</p> 
+					<h4>Services provided:</h4>
+						<p>Shelter, daily nutritious meals, clothing, and medications.<br>
+						Care for physically and mentally challenged residents. </p><br>
+					<h4>Operations:</h4>
+						<p>Located near Renigunta Road, Tirupati.<br>
+						Run by Dr. Thasleem and her team.<br>
+						Relies on contributions from individuals and companies. </p><br>
+					<h4>Recognition:</h4><br>
+						<p>Registered under the Indian Trust Act and tax-exempt under Section 12A 1</p><br>
+				
+            <p><b>Location:</b> Tirupati, Andhra Pradesh</p>
+        </div>
+<!-- Residents -->
+<h2 class="section-title">Our Residents</h2>
+
+<div class="resident-list">
+
+    <div class="resident-row">
+        <img src="https://randomuser.me/api/portraits/men/32.jpg">
+        <div class="resident-info">
+            <h3>Ramesh (68)</h3>
+            <p>
+                Ramesh garu has been living at Abhaya Kshethram for the past 6 years.
+                He enjoys reading newspapers and sharing life experiences with
+                younger visitors.
+            </p>
+        </div>
+    </div>
+
+    <div class="resident-row">
+        <img src="https://randomuser.me/api/portraits/women/44.jpg">
+        <div class="resident-info">
+            <h3>Lakshmi (72)</h3>
+            <p>
+                Lakshmi amma is known for her calm nature and devotion.
+                She actively participates in daily prayers and community activities.
+            </p>
+        </div>
+    </div>
+
+    <div class="resident-row">
+        <img src="https://randomuser.me/api/portraits/men/65.jpg">
+        <div class="resident-info">
+            <h3>Srinivas (70)</h3>
+            <p>
+                Srinivas garu worked as a school teacher before retirement.
+                He now helps other residents with reading and writing.
+            </p>
+        </div>
+    </div>
+
+    <!-- You can add up to 10+ residents in same format -->
+
+</div>
+
+
+<!-- Gallery -->
+<h2 class="section-title">Gallery</h2>
+
+<div class="gallery-tabs">
+    <button class="active" onclick="filterGallery('all', this)">All (8)</button>
+    <button onclick="filterGallery('photo', this)">Photos (5)</button>
+    <button onclick="filterGallery('video', this)">Videos (3)</button>
+</div>
+
+<div class="gallery">
+
+    <!-- Photos -->
+    <img class="gallery-item photo" src="https://images.unsplash.com/photo-1607746882042-944635dfe10e">
+    <img class="gallery-item photo" src="https://images.unsplash.com/photo-1581579185169-2e01f3c78f04">
+    <img class="gallery-item photo" src="https://images.unsplash.com/photo-1509099836639-18ba1795216d">
+    <img class="gallery-item photo" src="https://images.unsplash.com/photo-1596495578065-6e0763fa1178">
+    <img class="gallery-item photo" src="https://images.unsplash.com/photo-1544025162-d76694265947">
+
+    <!-- Videos (thumbnail style) -->
+    <img class="gallery-item video" src="https://img.youtube.com/vi/dQw4w9WgXcQ/0.jpg">
+    <img class="gallery-item video" src="https://img.youtube.com/vi/dQw4w9WgXcQ/0.jpg">
+    <img class="gallery-item video" src="https://img.youtube.com/vi/dQw4w9WgXcQ/0.jpg">
+
+</div>
+
+</div>
+
+<a href="#" class="donate-btn">❤️ Donate</a>
+
+<script>
+function filterGallery(type, btn){
+    let items = document.querySelectorAll(".gallery-item");
+    let buttons = document.querySelectorAll(".gallery-tabs button");
+
+    buttons.forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    let count = 0;
+    items.forEach(item => {
+        if(type === "all" || item.classList.contains(type)){
+            if(count < 5){
+                item.style.display = "block";
+                count++;
+            } else {
+                item.style.display = "none";
+            }
+        } else {
+            item.style.display = "none";
+        }
+    });
+}
+
+filterGallery("all", document.querySelector(".gallery-tabs button"));
+</script>
+
+</body>
+</html>
